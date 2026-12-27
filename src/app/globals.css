@@ -49,25 +49,25 @@
 }
 
 :root {
-  /* Kiilagbe palette: primary #E65B32, secondary/text #242424, background #FAF8F5, muted #777777 */
-  --background: #faf8f5;
-  --foreground: #242424;
+  /* Bechedaw palette: primary #166534, deep green #14532D, accent #F59E0B, bg #F8FAFC, text #0F172A */
+  --background: #f8fafc;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-foreground: #242424;
+  --card-foreground: #0f172a;
   --popover: #ffffff;
-  --popover-foreground: #242424;
-  --primary: #e65b32;
+  --popover-foreground: #0f172a;
+  --primary: #166534;
   --primary-foreground: #ffffff;
-  --secondary: #f2ede7;
-  --secondary-foreground: #242424;
-  --muted: #f2ede7;
-  --muted-foreground: #777777;
-  --accent: #f2ede7;
-  --accent-foreground: #242424;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: #e65b32;
+  --secondary: #ecfdf3;
+  --secondary-foreground: #14532d;
+  --muted: #eef2f6;
+  --muted-foreground: #64748b;
+  --accent: #fef3c7;
+  --accent-foreground: #92400e;
+  --destructive: #dc2626;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #166534;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
