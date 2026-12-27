@@ -8,7 +8,7 @@ import type { Category, Listing } from "@/types";
 import ListingCard, { ListingSkeleton } from "@/components/listings/ListingCard";
 import EmptyState from "@/components/shared/EmptyState";
 import { categoryIcon } from "@/components/categories/categoryIcons";
-import { CtaSection, Hero, HowItWorks, WhyChoose } from "@/components/home/HomeSections";
+import { AssistantCta, CtaSection, Hero, HowItWorks, Testimonials, WhyChoose } from "@/components/home/HomeSections";
 import { buttonVariants } from "@/components/ui/button";
 
 function ListingSection({
@@ -80,7 +80,7 @@ export default function Home() {
       try {
         const [cats, feat, rec] = await Promise.all([
           getCategories().catch(() => [] as Category[]),
-          getListings({ limit: 8, sort: "newest" }),
+          getListings({ limit: 8, sort: "featured" }),
           getListings({ limit: 4, sort: "newest" }),
         ]);
         if (!live) return;
@@ -123,7 +123,7 @@ export default function Home() {
           <div className="mt-6">
             <EmptyState
               title="Categories not available yet"
-              message="Connect the Kiilagbe API and run the seed script (npm run seed) to load categories."
+              message="Connect the Bechedaw API and run the seed script (npm run seed) to load categories."
             />
           </div>
         ) : (
@@ -154,6 +154,8 @@ export default function Home() {
       <ListingSection title="Recently added" href="/browse?sort=newest" listings={recent} loading={loading} error={error} />
 
       <WhyChoose />
+      <Testimonials />
+      <div className="pt-10"><AssistantCta /></div>
       <CtaSection />
 
       <div className="px-4 pb-4 text-center">

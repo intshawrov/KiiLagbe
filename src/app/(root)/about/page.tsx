@@ -11,10 +11,10 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 lg:px-8">
       <div className="mx-auto max-w-2xl text-center">
-        <span className="font-bold uppercase tracking-widest text-primary">About Kiilagbe</span>
+        <span className="font-bold uppercase tracking-widest text-primary">About Bechedaw</span>
         <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">Buy. Sell. Connect.</h1>
         <p className="mt-4 leading-relaxed text-muted-foreground">
-          Kiilagbe.com is a community marketplace for pre-owned products. We help people give
+          Bechedaw.com is a community marketplace for pre-owned products. We help people give
           pre-loved items a new home — from phones and furniture to books and bicycles — near
           where they live, at prices that make sense.
         </p>
@@ -35,9 +35,8 @@ export default function AboutPage() {
       <div className="mx-auto mt-12 max-w-3xl rounded-2xl border bg-card p-8 text-center">
         <h2 className="text-xl font-extrabold">Our story is just beginning</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          This is Phase 1 of Kiilagbe: the marketplace foundation. Accounts, seller tools,
-          messaging, and secure payments will be added step by step — carefully, and with
-          our community in mind.
+          Bechedaw brings together verified sellers, moderated listings, secure Stripe payments,
+          reviews, and a helpful AI assistant — so every pre-owned deal feels safe and simple.
         </p>
       </div>
     </div>
