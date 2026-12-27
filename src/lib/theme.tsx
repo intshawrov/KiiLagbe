@@ -11,14 +11,14 @@ const listeners = new Set<() => void>();
 function readDark(): boolean {
   if (darkCache !== null) return darkCache;
   if (typeof window === "undefined") return false;
-  const saved = localStorage.getItem("kiilagbe-theme");
+  const saved = localStorage.getItem("bechedaw-theme");
   darkCache = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
   return darkCache;
 }
 function subscribe(cb: () => void) { listeners.add(cb); return () => { listeners.delete(cb); }; }
 function setDark(v: boolean) {
   darkCache = v;
-  try { localStorage.setItem("kiilagbe-theme", v ? "dark" : "light"); } catch { /* ignore */ }
+  try { localStorage.setItem("bechedaw-theme", v ? "dark" : "light"); } catch { /* ignore */ }
   document.documentElement.classList.toggle("dark", v);
   listeners.forEach((f) => f());
 }
