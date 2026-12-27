@@ -10,9 +10,17 @@ import EmptyState from "@/components/shared/EmptyState";
 import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
 
-const CONDITIONS = ["", "New", "Like New", "Used", "Refurbished"];
+const CONDITIONS = [
+  { value: "", label: "Any condition" },
+  { value: "new", label: "New" },
+  { value: "like-new", label: "Like New" },
+  { value: "used", label: "Used" },
+  { value: "refurbished", label: "Refurbished" },
+];
 const SORTS = [
   { value: "newest", label: "Newest first" },
+  { value: "featured", label: "Featured first" },
+  { value: "popular", label: "Most popular" },
   { value: "oldest", label: "Oldest first" },
   { value: "price-asc", label: "Price: low to high" },
   { value: "price-desc", label: "Price: high to low" },
@@ -25,7 +33,8 @@ function BrowseContent() {
   const searchParams = useSearchParams();
   const [search, setSearch] = useState(searchParams.get("search") || "");
   const [category, setCategory] = useState(searchParams.get("category") || "");
-  const [condition, setCondition] = useState("");
+  const [condition, setCondition] = useState(searchParams.get("condition") || "");
+  const [location, setLocation] = useState(searchParams.get("location") || "");
   const [sort, setSort] = useState("newest");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -49,6 +58,7 @@ function BrowseContent() {
       search: search || undefined,
       category: category || undefined,
       condition: condition || undefined,
+      location: location || undefined,
       minPrice: minPrice ? Number(minPrice) : undefined,
       maxPrice: maxPrice ? Number(maxPrice) : undefined,
       sort: sort as "newest" | "oldest" | "price-asc" | "price-desc",
@@ -67,7 +77,7 @@ function BrowseContent() {
     return () => {
       live = false;
     };
-  }, [search, category, condition, sort, minPrice, maxPrice, page]);
+  }, [search, category, condition, location, sort, minPrice, maxPrice, page]);
 
   const resetPage = (fn: () => void) => () => {
     fn();
@@ -103,9 +113,10 @@ function BrowseContent() {
         </select>
         <select value={condition} onChange={(e) => resetPage(() => setCondition(e.target.value))()} className={selectCls} aria-label="Condition">
           {CONDITIONS.map((c) => (
-            <option key={c || "all"} value={c}>{c || "Any condition"}</option>
+            <option key={c.value || "all"} value={c.value}>{c.label}</option>
           ))}
         </select>
+        <input value={location} onChange={(e) => resetPage(() => setLocation(e.target.value))()} placeholder="Location (e.g. Dhaka)" aria-label="Location" className="h-10 w-full rounded-lg border bg-background px-3 text-sm outline-none focus:border-primary" />
         <select value={sort} onChange={(e) => resetPage(() => setSort(e.target.value))()} className={selectCls} aria-label="Sort by">
           {SORTS.map((s) => (
             <option key={s.value} value={s.value}>{s.label}</option>
