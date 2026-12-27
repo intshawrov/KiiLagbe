@@ -1,5 +1,2 @@
 import AuthForm from "@/components/shared/AuthForm";
-
-export default function RegisterPage() {
-  return <AuthForm mode="register" footer="Already have an account?" />;
-}
+export default function RegisterPage() { return <AuthForm mode="register" />; }
