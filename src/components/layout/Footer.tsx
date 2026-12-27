@@ -18,7 +18,7 @@ export default function Footer() {
   const [year, setYear] = useState<number | null>(null);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- set once after mount to avoid prerender/hydration mismatch
   useEffect(() => { setYear(new Date().getFullYear()); }, []);
-  const subscribe = (e: React.FormEvent) => { e.preventDefault(); toast("Thanks for subscribing to Bechedaw updates!"); setEmail(""); };
+  const subscribe = (e: React.FormEvent) => { e.preventDefault(); toast("Thanks for subscribing to KiiLagbe updates!"); setEmail(""); };
   return (
     <footer className="bg-[#14532D] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
@@ -39,14 +39,14 @@ export default function Footer() {
             <li><Link href="/about" className="hover:text-white">About Us</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
             <li><Link href="/pricing" className="hover:text-white">Seller Pricing</Link></li>
-            <li><Link href="/assistant" className="hover:text-white">Bechedaw Assistant</Link></li>
+            <li><Link href="/assistant" className="hover:text-white">KiiLagbe Assistant</Link></li>
           </ul>
         </nav>
         <div>
           <h3 className="font-bold">Contact</h3>
           <ul className="mt-4 space-y-2.5 text-sm text-white/65">
             <li className="flex items-center gap-2"><MapPin className="size-4 shrink-0" /> Dhaka, Bangladesh</li>
-            <li className="flex items-center gap-2"><Mail className="size-4 shrink-0" /> hello@bechedaw.com</li>
+            <li className="flex items-center gap-2"><Mail className="size-4 shrink-0" /> hello@kiilagbe.com</li>
             <li className="flex items-center gap-2"><Phone className="size-4 shrink-0" /> +880 1XXX-XXXXXX</li>
             <li><Link href="/about" className="hover:text-white">Terms & Privacy</Link></li>
           </ul>
@@ -60,7 +60,7 @@ export default function Footer() {
           </form>
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/45">© {year ?? ""} Bechedaw.com — Buy Better. Sell Smarter. Live Greener. All rights reserved.</div>
+      <div className="border-t border-white/10 py-4 text-center text-xs text-white/45">© {year ?? ""} KiiLagbe.com — Buy Better. Sell Smarter. Live Greener. All rights reserved.</div>
     </footer>
   );
 }

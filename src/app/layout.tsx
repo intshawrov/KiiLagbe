@@ -9,8 +9,8 @@ const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Bechedaw.com — Buy Better. Sell Smarter. Live Greener.", template: "%s | Bechedaw.com" },
-  description: "Discover affordable pre-owned products from trusted community sellers. Give quality items a second life with Bechedaw.",
+  title: { default: "KiiLagbe.com — Buy Better. Sell Smarter. Live Greener.", template: "%s | KiiLagbe.com" },
+  description: "Discover affordable pre-owned products from trusted community sellers. Give quality items a second life with KiiLagbe.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

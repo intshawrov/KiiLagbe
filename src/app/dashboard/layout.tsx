@@ -89,7 +89,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur lg:px-8">
           <button type="button" onClick={() => setMobileOpen(true)} aria-label="Open menu" className="grid size-10 place-items-center rounded-full border lg:hidden"><Menu className="size-5" /></button>
-          <p className="flex items-center gap-2 text-sm font-bold"><ShieldCheck className="size-4 text-primary" /> Bechedaw {roleLabel} Dashboard</p>
+          <p className="flex items-center gap-2 text-sm font-bold"><ShieldCheck className="size-4 text-primary" /> KiiLagbe {roleLabel} Dashboard</p>
           <div className="ml-auto flex items-center gap-2"><ThemeToggle /></div>
         </header>
         <main className="mx-auto max-w-6xl p-4 lg:p-8">{checked || segment === "user" ? children : <div className="grid place-items-center py-20 text-muted-foreground">Checking your session…</div>}</main>

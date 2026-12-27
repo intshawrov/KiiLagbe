@@ -16,7 +16,7 @@ export async function apiFetch<T = any>(path: string, opts: RequestInit = {}): P
       headers: { ...(isForm ? {} : { "Content-Type": "application/json" }), ...(opts.headers || {}) },
     });
   } catch {
-    const e = new Error(`Could not reach the Bechedaw API at ${API_URL}. Is the Express server running?`) as ApiError;
+    const e = new Error(`Could not reach the KiiLagbe API at ${API_URL}. Is the Express server running?`) as ApiError;
     e.code = "NETWORK_ERROR"; throw e;
   }
   const data = await res.json().catch(() => ({}));

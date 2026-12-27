@@ -42,7 +42,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
     const { error } = await signIn.email({ email: v.email, password: v.password });
     setBusy(false);
     if (error) { toast(error.message || "Login failed. Check your email and password.", false); return; }
-    toast("Welcome back to Bechedaw.com!"); await goDashboard();
+    toast("Welcome back to KiiLagbe.com!"); await goDashboard();
   }
   async function onRegister(v: RegisterValues) {
     setBusy(true);
@@ -53,7 +53,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
     } as Parameters<typeof signUp.email>[0]);
     setBusy(false);
     if (error) { toast(error.message || "Registration failed.", false); return; }
-    toast(v.accountType === "seller" ? "Seller account created — your application is pending admin approval." : "Account created. Welcome to Bechedaw.com!");
+    toast(v.accountType === "seller" ? "Seller account created — your application is pending admin approval." : "Account created. Welcome to KiiLagbe.com!");
     await goDashboard();
   }
   const google = async () => { await signIn.social({ provider: "google", callbackURL: "/" }); };
@@ -61,7 +61,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   return (
     <div className="mx-auto w-full max-w-md rounded-2xl border bg-card p-7 shadow-sm">
       <h1 className="text-2xl font-extrabold">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">{mode === "login" ? "Login to buy, sell, and track your orders on Bechedaw.com." : "Join Bechedaw.com as a buyer or a seller."}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{mode === "login" ? "Login to buy, sell, and track your orders on KiiLagbe.com." : "Join KiiLagbe.com as a buyer or a seller."}</p>
       <button type="button" onClick={google} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-lg border font-bold hover:bg-muted">
         <span className="font-extrabold text-[#EA4335]">G</span> Continue with Google
       </button>
@@ -95,7 +95,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         </form>
       )}
       <div className="mt-5 text-center text-sm text-muted-foreground">
-        {mode === "login" ? "New to Bechedaw?" : "Already have an account?"}{" "}
+        {mode === "login" ? "New to KiiLagbe?" : "Already have an account?"}{" "}
         <Link href={mode === "login" ? "/register" : "/login"} className="font-bold text-primary hover:underline">{mode === "login" ? "Create an account" : "Go to login"}</Link>
       </div>
     </div>

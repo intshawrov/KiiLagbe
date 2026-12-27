@@ -45,7 +45,7 @@ function ListingDetailsContent() {
   if (error || !listing) return <div className="mx-auto max-w-3xl px-4 py-16"><EmptyState title="Could not load this listing" message={error || "Please try again later."}><Link href="/browse" className={buttonVariants({ className: "font-bold" })}>Browse Listings</Link></EmptyState></div>;
 
   const images = (listing.images?.length ? listing.images : listing.image ? [listing.image] : []).map((s) => resolveImage(s)).filter(Boolean) as string[];
-  const sellerName = listing.sellerName || listing.seller?.name || "Bechedaw Seller";
+  const sellerName = listing.sellerName || listing.seller?.name || "KiiLagbe Seller";
   const mainImage = images[activeImage];
 
   async function buyNow() {
@@ -93,7 +93,7 @@ function ListingDetailsContent() {
               <div><p className="flex items-center gap-1.5 font-bold">{sellerName} <BadgeCheck className="size-4 text-primary" aria-label="Verified seller" /></p>
               <p className="text-sm text-muted-foreground">{listing.seller?.businessName || "Community seller"}{listing.sellerRating ? <span className="ml-1 inline-flex items-center gap-0.5"><Star className="size-3.5 fill-amber-400 text-amber-400" />{listing.sellerRating} ({listing.sellerReviewCount || 0} reviews)</span> : " · New seller"}</p></div>
             </div>
-            <p className="mt-3 flex items-start gap-2 rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" /> This seller was verified by Bechedaw. Pay through Bechedaw checkout so your order is protected and tracked.</p>
+            <p className="mt-3 flex items-start gap-2 rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" /> This seller was verified by KiiLagbe. Pay through KiiLagbe checkout so your order is protected and tracked.</p>
           </div>
           <div className="rounded-2xl border bg-card p-5">
             <label className="block"><span className="mb-1.5 block text-sm font-semibold">Delivery address (optional)</span><input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="House, road, area, city" className="h-11 w-full rounded-lg border bg-background px-3 text-sm outline-none focus:border-primary" /></label>

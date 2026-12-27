@@ -49,7 +49,7 @@ function UserContent() {
   useEffect(() => { load(); }, [load]);
 
   const setTab = (t: string) => router.push(`/dashboard/user?tab=${t}`);
-  if (loading) return <Loading text="Loading your Bechedaw dashboard…" />;
+  if (loading) return <Loading text="Loading your KiiLagbe dashboard…" />;
   if (error) return <ErrorBox message={error} />;
 
   return (

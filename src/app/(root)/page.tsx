@@ -123,7 +123,7 @@ export default function Home() {
           <div className="mt-6">
             <EmptyState
               title="Categories not available yet"
-              message="Connect the Bechedaw API and run the seed script (npm run seed) to load categories."
+              message="Connect the KiiLagbe API and run the seed script (npm run seed) to load categories."
             />
           </div>
         ) : (

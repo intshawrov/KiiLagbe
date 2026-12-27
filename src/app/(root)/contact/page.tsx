@@ -31,7 +31,7 @@ export default function ContactPage() {
         <div className="space-y-4">
           {[
             { icon: MapPin, label: "Location", value: "Dhaka, Bangladesh" },
-            { icon: Mail, label: "Email", value: "hello@bechedaw.com" },
+            { icon: Mail, label: "Email", value: "hello@kiilagbe.com" },
             { icon: Phone, label: "Phone", value: "+880 1XXX-XXXXXX" },
           ].map(({ icon: Icon, label, value }) => (
             <div key={label} className="flex items-center gap-4 rounded-2xl border bg-card p-5">

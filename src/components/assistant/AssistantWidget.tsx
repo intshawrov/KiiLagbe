@@ -12,7 +12,7 @@ function imgSrc(src?: string | null) { if (!src) return null; return src.startsW
 
 export default function AssistantWidget({ embedded = false }: { embedded?: boolean }) {
   const [open, setOpen] = useState(embedded);
-  const [messages, setMessages] = useState<AssistantMessage[]>([{ role: "assistant", content: "Hi! I'm Bechedaw Assistant. Tell me what you're looking for — e.g. “used iPhone under 30,000 BDT in Dhaka” — or ask how buying, selling, payments or subscriptions work." }]);
+  const [messages, setMessages] = useState<AssistantMessage[]>([{ role: "assistant", content: "Hi! I'm KiiLagbe Assistant. Tell me what you're looking for — e.g. “used iPhone under 30,000 BDT in Dhaka” — or ask how buying, selling, payments or subscriptions work." }]);
   const [input, setInput] = useState(""); const [busy, setBusy] = useState(false); const [error, setError] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, busy]);
@@ -32,7 +32,7 @@ export default function AssistantWidget({ embedded = false }: { embedded?: boole
     <div className={`flex flex-col overflow-hidden bg-card shadow-2xl ${embedded ? "h-[560px] w-full rounded-3xl border" : "fixed bottom-24 right-4 z-[90] h-[520px] w-[calc(100vw-2rem)] max-w-sm rounded-3xl border sm:right-6"}`}>
       <div className="flex items-center gap-3 bg-[#14532D] px-4 py-3 text-white">
         <span className="grid size-9 place-items-center rounded-full bg-white/15"><Bot className="size-5" /></span>
-        <div className="flex-1 leading-tight"><p className="font-bold">Bechedaw Assistant</p><p className="text-xs text-white/70">Real listings · no invented products</p></div>
+        <div className="flex-1 leading-tight"><p className="font-bold">KiiLagbe Assistant</p><p className="text-xs text-white/70">Real listings · no invented products</p></div>
         {!embedded && <button type="button" aria-label="Close assistant" onClick={() => setOpen(false)} className="grid size-8 place-items-center rounded-full hover:bg-white/15"><X className="size-4" /></button>}
       </div>
       <div className="flex-1 space-y-3 overflow-y-auto p-4">
@@ -58,7 +58,7 @@ export default function AssistantWidget({ embedded = false }: { embedded?: boole
       </div>
       <div className="flex flex-wrap gap-1.5 px-3 pb-1">{SUGGESTIONS.map((s) => <button key={s} type="button" onClick={() => send(s)} className="rounded-full border bg-background px-2.5 py-1 text-xs font-semibold hover:border-primary hover:text-primary">{s}</button>)}</div>
       <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex gap-2 border-t p-3">
-        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about products or how Bechedaw works…" aria-label="Message Bechedaw Assistant" className="h-10 min-w-0 flex-1 rounded-full border bg-background px-3.5 text-sm outline-none focus:border-primary" />
+        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about products or how KiiLagbe works…" aria-label="Message KiiLagbe Assistant" className="h-10 min-w-0 flex-1 rounded-full border bg-background px-3.5 text-sm outline-none focus:border-primary" />
         <button type="submit" disabled={busy} aria-label="Send message" className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-white hover:bg-[#14532D] disabled:opacity-60"><Send className="size-4" /></button>
       </form>
     </div>
@@ -68,7 +68,7 @@ export default function AssistantWidget({ embedded = false }: { embedded?: boole
   return (
     <>
       {open && panel}
-      <button type="button" onClick={() => setOpen((v) => !v)} aria-label="Open Bechedaw Assistant" className="fixed bottom-5 right-4 z-[90] grid size-14 place-items-center rounded-full bg-primary text-white shadow-xl transition hover:scale-105 hover:bg-[#14532D] sm:right-6">
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-label="Open KiiLagbe Assistant" className="fixed bottom-5 right-4 z-[90] grid size-14 place-items-center rounded-full bg-primary text-white shadow-xl transition hover:scale-105 hover:bg-[#14532D] sm:right-6">
         {open ? <X className="size-6" /> : <Bot className="size-7" />}
       </button>
     </>
