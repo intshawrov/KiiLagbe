@@ -49,9 +49,9 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-4 px-4 lg:px-8">
+      <div className="relative mx-auto flex h-16 w-full max-w-7xl items-center gap-4 px-4 lg:px-8">
         <Logo />
-        <nav className="ml-2 hidden items-center gap-5 text-sm font-semibold xl:flex" aria-label="Primary">
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 text-sm font-semibold xl:flex" aria-label="Primary">
           {LINKS.map((l) => <Link key={l.href} href={l.href} className="text-muted-foreground transition hover:text-primary">{l.label}</Link>)}
         </nav>
         <div className="ml-auto flex items-center gap-2">
