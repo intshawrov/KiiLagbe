@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bell, Heart, LogOut, Menu, Search, Settings, ShoppingBag, Store, X } from "lucide-react";
+import { Bell, Heart, LogOut, Menu, Settings, ShoppingBag, Store, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle, toast } from "@/lib/theme";
 import Logo from "@/components/shared/Logo";
@@ -13,15 +13,13 @@ import { dashboardPathFor, getMe, getNotifications, markAllRead, markNotificatio
 import type { AppUser, NotificationItem } from "@/types";
 
 const LINKS = [
-  { href: "/", label: "Home" }, { href: "/browse", label: "Browse Listings" }, { href: "/categories", label: "Categories" },
-  { href: "/pricing", label: "Pricing" }, { href: "/about", label: "About Us" }, { href: "/contact", label: "Contact" },
+  { href: "/", label: "Home" }, { href: "/browse", label: "Browse Listings" }, { href: "/categories", label: "Categories" }, { href: "/about", label: "About Us" }, { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
   const router = useRouter();
   const { data: session } = useSession();
   const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
   const [me, setMe] = useState<AppUser | null>(null);
   const [notifs, setNotifs] = useState<NotificationItem[]>([]);
   const [unread, setUnread] = useState(0);
@@ -34,7 +32,6 @@ export default function Navbar() {
     getNotifications().then((r) => { setNotifs(r.notifications); setUnread(r.unreadCount); }).catch(() => {});
   }, [session]);
 
-  const submitSearch = (e: React.FormEvent) => { e.preventDefault(); router.push(query.trim() ? `/browse?search=${encodeURIComponent(query.trim())}` : "/browse"); setOpen(false); };
   const logout = async () => { await signOut(); setMe(null); toast("Signed out. See you soon!"); router.push("/"); };
   const readAll = async () => { await markAllRead().catch(() => {}); setUnread(0); setNotifs((n) => n.map((x) => ({ ...x, isRead: true }))); };
 
@@ -57,13 +54,7 @@ export default function Navbar() {
         <nav className="ml-2 hidden items-center gap-5 text-sm font-semibold xl:flex" aria-label="Primary">
           {LINKS.map((l) => <Link key={l.href} href={l.href} className="text-muted-foreground transition hover:text-primary">{l.label}</Link>)}
         </nav>
-        <form onSubmit={submitSearch} className="ml-auto hidden min-w-0 flex-1 max-w-xs items-center md:flex" role="search">
-          <label className="relative w-full">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search products…" className="h-9 w-full rounded-full border bg-card pl-9 pr-3 text-sm outline-none focus:border-primary" />
-          </label>
-        </form>
-        <div className="ml-auto flex items-center gap-2 md:ml-0">
+        <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
           {session?.user ? (
             <>
@@ -103,9 +94,6 @@ export default function Navbar() {
       </div>
       {open && (
         <div className="border-t px-4 py-4 lg:hidden">
-          <form onSubmit={submitSearch} className="mb-3 md:hidden" role="search">
-            <label className="relative block"><Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search products…" className="h-10 w-full rounded-full border bg-card pl-9 pr-3 text-sm outline-none focus:border-primary" /></label>
-          </form>
           <nav className="flex flex-col gap-1 text-sm font-semibold" aria-label="Mobile">
             {LINKS.map((l) => <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-muted">{l.label}</Link>)}
             {session?.user ? <div className="mt-2 rounded-xl border py-1">{userMenu}</div> : (
