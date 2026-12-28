@@ -100,9 +100,9 @@ export async function updateCategory(id: string, body: Record<string, unknown>) 
 export async function deleteCategory(id: string) { return apiFetch(`/api/categories/${id}`, { method: "DELETE" }); }
 
 /* assistant */
-export interface AssistantMessage { role: "user" | "assistant"; content: string; listings?: Listing[]; notice?: string | null; }
+export interface AssistantMessage { role: "user" | "assistant"; content: string; listings?: Listing[]; notice?: string | null; ts?: number; }
 export async function chatAssistant(message: string, history: AssistantMessage[]): Promise<{ reply: string; listings: Listing[]; configured: boolean; notice?: string | null }> {
-  return unwrap(await apiFetch("/api/assistant/chat", { method: "POST", body: JSON.stringify({ message, history }) }));
+  return unwrap(await apiFetch("/api/chatbot/message", { method: "POST", body: JSON.stringify({ message, history }) }));
 }
 
 export const money = (n: number) => `৳${Number(n || 0).toLocaleString("en-IN")}`;
