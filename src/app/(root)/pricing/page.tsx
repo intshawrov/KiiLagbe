@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
-import { getPlans, money, subscriptionCheckout } from "@/lib/api";
+import { getMySubscription, getPlans, money, subscriptionCheckout } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { toast } from "@/lib/theme";
 
@@ -11,7 +11,9 @@ interface Plan { id: string; name: string; priceBdt: number; activeListingLimit:
 export default function PricingPage() {
   const router = useRouter(); const { data: session } = useSession();
   const [plans, setPlans] = useState<Plan[]>([]); const [busy, setBusy] = useState(false);
+  const [sub, setSub] = useState<{ isPremium?: boolean; subscriptionStatus?: string } | null>(null);
   useEffect(() => { getPlans().then((d) => setPlans([d.free, d.premium])).catch(() => setPlans([{ id: "free", name: "Free", priceBdt: 0, activeListingLimit: 5, features: ["Basic seller dashboard", "Standard listing visibility"] }, { id: "premium", name: "Premium", priceBdt: 499, activeListingLimit: 999999, features: ["Premium badge", "Featured eligibility", "Advanced analytics"] }])); }, []);
+  useEffect(() => { if (session?.user) getMySubscription().then(setSub).catch(() => setSub(null)); }, [session?.user]);
   async function upgrade() {
     if (!session?.user) { toast("Please login as a seller to upgrade.", false); router.push("/login?next=/pricing"); return; }
     setBusy(true);
@@ -29,7 +31,7 @@ export default function PricingPage() {
             <p className="mt-3"><span className="text-4xl font-extrabold">{p.priceBdt ? money(p.priceBdt) : "Free"}</span>{p.priceBdt ? <span className="text-muted-foreground"> /month</span> : null}</p>
             <p className="mt-1 text-sm text-muted-foreground">{p.activeListingLimit >= 999999 ? "Very high active listing allowance" : `Up to ${p.activeListingLimit} active listings`}</p>
             <ul className="mt-5 space-y-2.5 text-sm">{p.features.map((f) => <li key={f} className="flex items-center gap-2"><Check className="size-4 text-primary" /> {f}</li>)}</ul>
-            {p.id === "premium" ? <button type="button" disabled={busy} onClick={upgrade} className="mt-7 h-11 w-full rounded-lg bg-amber-500 font-bold text-[#14532D] hover:bg-amber-400 disabled:opacity-60">{busy ? "Redirecting…" : "Upgrade to Premium"}</button> : <Link href="/register" className="mt-7 flex h-11 items-center justify-center rounded-lg border font-bold hover:bg-muted">Start Free as Seller</Link>}
+            {p.id === "premium" ? (sub?.isPremium ? <><p className="mt-3 text-sm font-bold text-primary">Premium Seller — {sub.subscriptionStatus || "active"}</p><button type="button" disabled className="mt-4 h-11 w-full rounded-lg bg-primary/10 font-bold text-primary disabled:opacity-70">Premium Active · ৳499/month</button></> : <button type="button" disabled={busy} onClick={upgrade} className="mt-7 h-11 w-full rounded-lg bg-amber-500 font-bold text-[#14532D] hover:bg-amber-400 disabled:opacity-60">{busy ? "Redirecting…" : "Upgrade to Premium — ৳499/month"}</button>) : <Link href="/register" className="mt-7 flex h-11 items-center justify-center rounded-lg border font-bold hover:bg-muted">Start Free as Seller</Link>}
           </div>
         ))}
       </div>

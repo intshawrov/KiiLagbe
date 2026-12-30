@@ -128,7 +128,9 @@ function SellerContent() {
       {tab === "subscription" && (
         <div className="mt-6 max-w-xl rounded-2xl border bg-card p-6">
           <h2 className="flex items-center gap-2 font-extrabold"><Crown className="size-5 text-amber-500" /> Seller subscription</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Current plan: <strong>{sub?.isPremium ? "Premium" : "Free"}</strong>{sub?.subscription?.status ? ` (${sub.subscription.status})` : ""}{sub?.subscription?.currentPeriodEnd ? ` · renews/cancels ${new Date(sub.subscription.currentPeriodEnd).toLocaleDateString()}` : ""}</p>
+          <p className="mt-2 text-sm text-muted-foreground">Current plan: <strong>{sub?.isPremium ? "Premium Seller" : "Free"}</strong>{sub?.subscription?.status ? ` (${sub.subscription.status})` : ""}{sub?.subscription?.currentPeriodEnd ? ` · renews/cancels ${new Date(sub.subscription.currentPeriodEnd).toLocaleDateString()}` : ""}</p>
+          {!sub?.isPremium && <p className="mt-1 text-sm text-muted-foreground">Premium: <strong>৳499/month</strong> — billed via Stripe, cancel anytime.</p>}
+          {sub?.isPremium && <p className="mt-1 text-sm font-bold text-primary">Premium active · ৳499/month{sub.subscription?.cancelAtPeriodEnd ? " · cancels at period end" : ""}</p>}
           <div className="mt-4 flex flex-wrap gap-3">
             {!sub?.isPremium && <button type="button" onClick={async () => { try { const r = await subscriptionCheckout(); if (r.url) window.location.href = r.url; else toast(r.message || "Premium checkout is not configured yet (STRIPE_PREMIUM_PRICE_ID missing).", false); } catch (e) { toast(e instanceof Error ? e.message : "Checkout failed.", false); } }} className="h-11 rounded-lg bg-amber-500 px-5 font-bold text-[#14532D] hover:bg-amber-400">Upgrade to Premium</button>}
             {sub?.isPremium && !sub.subscription?.cancelAtPeriodEnd && <button type="button" onClick={async () => { await cancelSubscription(); toast("Premium will cancel at period end."); load(); }} className="h-11 rounded-lg border px-5 font-bold text-red-600 hover:bg-red-50">Cancel at Period End</button>}

@@ -14,6 +14,7 @@ export interface AppUser {
   _id: string; id?: string; name: string; email: string; image?: string | null; profileImage?: string | null;
   role: Role; sellerStatus?: string; phone?: string | null; address?: string | null;
   businessName?: string | null; businessDescription?: string | null; isBanned?: boolean; wishlist?: string[]; createdAt?: string;
+  premium?: boolean; subscriptionStatus?: string; stripeCustomerId?: string | null; stripeSubscriptionId?: string | null; premiumActivatedAt?: string | null;
 }
 export interface Order {
   _id: string; buyerId?: string; sellerId?: string; listingId?: string; listingTitle?: string; listingImage?: string | null;
@@ -25,4 +26,4 @@ export interface Order {
 export interface Review { _id: string; orderId?: string; reviewerId?: string; reviewerName?: string; sellerId?: string; listingId?: string; rating: number; comment?: string; createdAt?: string; }
 export interface NotificationItem { _id: string; userId: string; title: string; message: string; type?: string; isRead?: boolean; link?: string | null; createdAt?: string; }
 export interface SellerApplication { _id: string; userId: string; businessName: string; businessDescription?: string; nidOrDocument?: string | null; status: string; reviewedBy?: string | null; reviewedAt?: string | null; createdAt?: string; user?: { name?: string; email?: string; image?: string | null } | null; }
-export interface Subscription { _id?: string; userId?: string; planId?: string; status?: string; stripeSubscriptionId?: string | null; currentPeriodStart?: string | null; currentPeriodEnd?: string | null; cancelAtPeriodEnd?: boolean; }
+export interface Subscription { _id?: string; userId?: string; planId?: string; status?: string; stripeCustomerId?: string | null; stripeSubscriptionId?: string | null; currentPeriodStart?: string | null; currentPeriodEnd?: string | null; cancelAtPeriodEnd?: boolean; }

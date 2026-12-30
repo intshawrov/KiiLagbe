@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Star, Store } from "lucide-react";
-import { applySeller, getBuyerAnalytics, getMe, getMyApplication, getMyOrders, getMyReviews, getWishlist, removeWishlist, submitReview, updateMe, updateOrderStatus, money } from "@/lib/api";
+import { applySeller, API_URL, getBuyerAnalytics, getMe, getMyApplication, getMyOrders, getMyReviews, getWishlist, removeWishlist, submitReview, updateMe, updateOrderStatus, money } from "@/lib/api";
 import type { AppUser, Listing, Order, Review } from "@/types";
 import ListingCard from "@/components/listings/ListingCard";
 import EmptyState from "@/components/shared/EmptyState";
@@ -84,7 +84,7 @@ function UserContent() {
                 {o.status === "delivered" && !o.review && <ReviewForm order={o} onDone={load} />}
                 {o.status === "delivered" && o.review && <span className="text-sm text-muted-foreground">Reviewed ✓</span>}
                 {["pending", "confirmed"].includes(o.status) && <button type="button" onClick={async () => { await updateOrderStatus(o._id, "cancelled"); toast("Order cancelled."); load(); }} className="h-9 rounded-full border px-4 text-sm font-bold text-red-600 hover:bg-red-50">Cancel Order</button>}
-                {o.paymentStatus === "paid" && <a href={`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/payments/${o._id}/receipt`} target="_blank" rel="noreferrer" className="h-9 rounded-full border px-4 py-2 text-sm font-bold hover:bg-muted">Download Receipt</a>}
+                {o.paymentStatus === "paid" && <a href={`${API_URL}/api/payments/${o._id}/receipt`} target="_blank" rel="noreferrer" className="h-9 rounded-full border px-4 py-2 text-sm font-bold hover:bg-muted">Download Receipt</a>}
                 <span className="text-xs text-muted-foreground">Status: {o.status} · {o.paymentStatus}</span>
               </>
             } />

@@ -2,7 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { banUser, createCategory, deleteCategory, deleteReview, getAdminAnalytics, getAdminListings, getAdminOrders, getAdminPayments, getAdminReviews, getAdminSubscriptions, getAdminUsers, getSellerApplications, money, reviewSellerApplication, setListingStatus, setUserRole, updateCategory } from "@/lib/api";
+import { API_URL, banUser, createCategory, deleteCategory, deleteReview, getAdminAnalytics, getAdminListings, getAdminOrders, getAdminPayments, getAdminReviews, getAdminSubscriptions, getAdminUsers, getSellerApplications, money, reviewSellerApplication, setListingStatus, setUserRole, updateCategory } from "@/lib/api";
 import type { AppUser, Category, Listing, Order, Review, SellerApplication } from "@/types";
 import { getCategories } from "@/lib/api";
 import EmptyState from "@/components/shared/EmptyState";
@@ -80,7 +80,7 @@ function AdminContent() {
         <div key={a._id} className="rounded-2xl border bg-card p-4">
           <p className="font-bold">{a.businessName} <span className="text-xs capitalize text-muted-foreground">· {a.status}</span></p>
           <p className="text-sm text-muted-foreground">{a.user?.name} ({a.user?.email}) — {a.businessDescription}</p>
-          {a.nidOrDocument && <a href={a.nidOrDocument.startsWith("http") ? a.nidOrDocument : `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}${a.nidOrDocument}`} target="_blank" rel="noreferrer" className="text-sm font-bold text-primary hover:underline">View document</a>}
+          {a.nidOrDocument && <a href={a.nidOrDocument.startsWith("http") ? a.nidOrDocument : `${API_URL}${a.nidOrDocument}`} target="_blank" rel="noreferrer" className="text-sm font-bold text-primary hover:underline">View document</a>}
           {a.status === "pending" && <div className="mt-3 flex gap-2"><button type="button" onClick={() => act(() => reviewSellerApplication(a._id, "approved"), "Seller approved.")} className="h-9 rounded-full bg-primary px-4 text-sm font-bold text-white">Approve</button><button type="button" onClick={() => act(() => reviewSellerApplication(a._id, "rejected"), "Seller rejected.")} className="h-9 rounded-full border px-4 text-sm font-bold text-red-600 hover:bg-red-50">Reject</button></div>}
         </div>))}</div>}
 

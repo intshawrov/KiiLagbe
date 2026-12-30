@@ -2,7 +2,7 @@
 import type { Category, Listing, ListingFilters, Pagination, AppUser, Order, Review, NotificationItem, SellerApplication, Subscription } from "@/types";
 
 const envApiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
-export const API_URL = envApiUrl || "http://localhost:5000";
+export const API_URL = envApiUrl || "https://kii-lagbe-server.vercel.app";
 export type ApiError = Error & { status?: number; code?: string };
 
 /** All backend calls go through Express. No Next.js API routes / server actions. */
@@ -75,7 +75,8 @@ export async function getSellerReviews(sellerId: string): Promise<Review[]> { re
 export async function getNotifications(): Promise<{ notifications: NotificationItem[]; unreadCount: number }> { const d = unwrap(await apiFetch("/api/notifications")); return { notifications: d.notifications ?? [], unreadCount: d.unreadCount ?? 0 }; }
 export async function markNotificationRead(id: string) { return apiFetch(`/api/notifications/${id}/read`, { method: "PATCH" }); }
 export async function markAllRead() { return apiFetch("/api/notifications/read-all", { method: "PATCH" }); }
-export async function getMySubscription(): Promise<{ subscription: Subscription; isPremium: boolean }> { return unwrap(await apiFetch("/api/subscriptions/me")); }
+export async function getMySubscription(): Promise<{ subscription: Subscription; isPremium: boolean; premium: boolean; subscriptionStatus: string }> { return unwrap(await apiFetch("/api/subscriptions/me")); }
+export async function verifySubscriptionSession(sessionId: string): Promise<{ subscription: Subscription; isPremium: boolean; premium: boolean; subscriptionStatus: string }> { return unwrap(await apiFetch("/api/subscriptions/verify-session", { method: "POST", body: JSON.stringify({ sessionId }) })); }
 export async function getPlans() { return unwrap(await apiFetch("/api/subscriptions/plans")); }
 export async function subscriptionCheckout(): Promise<{ url?: string; message?: string }> { return unwrap(await apiFetch("/api/subscriptions/checkout", { method: "POST", body: "{}" })); }
 export async function cancelSubscription() { return unwrap(await apiFetch("/api/subscriptions/cancel", { method: "POST", body: "{}" })); }
